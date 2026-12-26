@@ -853,7 +853,7 @@ a:focus-visible {
 
 .experience-list {
   grid-column: 7 / -1;
-  margin-top: clamp(180px, 15vw, 230px);
+  margin-top: 0;
   border-top: 1px solid var(--line);
 }
 

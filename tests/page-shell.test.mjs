@@ -44,6 +44,7 @@ test("Experience section exposes the editorial career structure", async () => {
   assert.match(experienceSection, /ACROSS BRAND,/);
   assert.match(experienceSection, /PRODUCT AND MARKET/);
   assert.match(experienceSection, /data-track-label="EXPERIENCE"/);
+  assert.match(cssDeclarations(baseCss(css), ".experience-list"), /margin-top:\s*0/);
   assert.doesNotMatch(
     css,
     /\.experience\s*\{[\s\S]*?min-height:\s*1100px/,
