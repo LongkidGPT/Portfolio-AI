@@ -45,17 +45,17 @@ test("experience model matches the three visible career rows", () => {
     {
       company: "安克创新 Anker Innovations",
       role: "资深视觉设计师",
-      period: "2023.11 – 2026.02",
+      period: "2023 – 2026",
     },
     {
       company: "林氏家居 Linsy",
       role: "创意设计主管",
-      period: "2021.06 – 2023.07",
+      period: "2021 – 2023",
     },
     {
       company: "熠思霆创意 Extend",
       role: "创意设计组长",
-      period: "2019.11 – 2020.10",
+      period: "2019 – 2020",
     },
   ]);
 });

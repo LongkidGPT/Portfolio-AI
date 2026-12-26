@@ -45,6 +45,12 @@ test("Experience section exposes the editorial career structure", async () => {
   assert.match(experienceSection, /PRODUCT AND MARKET/);
   assert.match(experienceSection, /data-track-label="EXPERIENCE"/);
   assert.match(cssDeclarations(baseCss(css), ".experience-list"), /margin-top:\s*0/);
+  const desktopExperience = css.slice(
+    css.indexOf("@media (min-width: 901px)"),
+    css.indexOf("@media (hover: none)"),
+  );
+  assert.match(cssDeclarations(desktopExperience, ".experience-list"), /grid-template-rows:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(cssDeclarations(desktopExperience, ".experience-row"), /min-height:\s*0/);
   assert.doesNotMatch(
     css,
     /\.experience\s*\{[\s\S]*?min-height:\s*1100px/,

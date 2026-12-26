@@ -849,6 +849,7 @@ a:focus-visible {
 
 .experience__intro p {
   margin-top: var(--heading-support-gap-compact);
+  margin-bottom: 0;
 }
 
 .experience-list {
@@ -1519,6 +1520,18 @@ a:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (min-width: 901px) {
+  .experience-list {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .experience-row {
+    min-height: 0;
   }
 }
 
