@@ -8,7 +8,7 @@ export function ExperienceSection({ items }) {
     >
       <div className="shell">
         <p className="section-label">
-          <span>03</span>
+          <span>02</span>
           EXPERIENCE
         </p>
 

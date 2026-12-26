@@ -63,7 +63,7 @@ test("scrub waits for the final requested video frame to be presented", async ()
   );
 });
 
-test("App delegates the Hero without changing the remaining page sections", async () => {
+test("App delegates the Hero and keeps the master 2.0 sections", async () => {
   const [source, contactSource] = await Promise.all([
     readFile(new URL("../src/App.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/ContactSection.jsx", import.meta.url), "utf8"),
@@ -71,9 +71,8 @@ test("App delegates the Hero without changing the remaining page sections", asyn
 
   assert.match(source, /<HeroSection \/>/);
   assert.doesNotMatch(source, /attemptPlayback/);
-  for (const id of ["approach", "work"]) {
-    assert.match(source, new RegExp(`id="${id}"`));
-  }
+  assert.match(source, /id="work"/);
+  assert.doesNotMatch(source, /id="approach"/);
   assert.match(source, /<ContactSection \/>/);
   assert.match(contactSource, /id="contact"/);
 });

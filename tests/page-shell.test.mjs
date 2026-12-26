@@ -18,7 +18,7 @@ function baseCss(css) {
   return css.slice(0, css.indexOf("@media "));
 }
 
-test("page shell contains all five navigation destinations", async () => {
+test("page shell contains the four master 2.0 destinations", async () => {
   const [app, heroSection, experienceSection, contactSection] = await Promise.all([
     readFile(new URL("../src/App.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/HeroSection.jsx", import.meta.url), "utf8"),
@@ -27,9 +27,12 @@ test("page shell contains all five navigation destinations", async () => {
   ]);
   const pageShell = `${app}\n${heroSection}\n${experienceSection}\n${contactSection}`;
 
-  for (const id of ["hero", "approach", "work", "experience", "contact"]) {
+  for (const id of ["hero", "work", "experience", "contact"]) {
     assert.match(pageShell, new RegExp(`id="${id}"`));
   }
+  assert.doesNotMatch(pageShell, /id="approach"/);
+  assert.match(app, /<SectionLabel number="01">SELECTED WORK<\/SectionLabel>/);
+  assert.match(experienceSection, /<span>02<\/span>/);
 });
 
 test("Experience section exposes the editorial career structure", async () => {
@@ -259,14 +262,6 @@ test("heading support spacing is reduced by exactly thirty percent", async () =>
     /margin:\s*var\(--heading-support-gap\)\s+0\s+0/,
   );
   assert.match(
-    cssDeclarations(desktop, ".approach__intro"),
-    /--heading-support-gap:\s*29\.4px/,
-  );
-  assert.match(
-    cssDeclarations(desktop, ".approach__intro p"),
-    /margin:\s*var\(--heading-support-gap\)\s+0\s+0/,
-  );
-  assert.match(
     cssDeclarations(desktop, ".section-heading p"),
     /margin-top:\s*var\(--heading-support-gap-compact\)/,
   );
@@ -322,10 +317,6 @@ test("zoom-stable CSS keeps tablet card copy and modal content in bounds", async
     ".top-nav__brand",
     ".top-nav__links",
     ".top-nav__talk",
-    ".approach__intro",
-    ".principles",
-    ".principles__number",
-    ".principles__copy",
     ".project-card__panel",
     ".project-card__copy",
     ".experience__intro",
@@ -342,9 +333,7 @@ test("zoom-stable CSS keeps tablet card copy and modal content in bounds", async
 
   for (const selector of [
     ".hero__content > p",
-    ".approach__intro p",
     ".section-heading p",
-    ".principles__copy span",
     ".project-card__copy > span",
     ".experience__intro p",
     ".experience-row span",
@@ -496,7 +485,7 @@ test("page typography uses Mont ExtraLight headings and Inter support text", asy
   );
   assert.match(cssDeclarations(desktop, ":root"), /font-weight:\s*200/);
   assert.match(
-    cssDeclarations(desktop, ".approach__intro h2"),
+    cssDeclarations(desktop, ".section-heading h2"),
     /font-family:\s*var\(--font-display\),\s*var\(--font-cjk\),\s*sans-serif[\s\S]*font-weight:\s*200[\s\S]*text-transform:\s*uppercase/,
   );
   assert.match(
@@ -532,13 +521,7 @@ test("page typography uses Mont ExtraLight headings and Inter support text", asy
     /font-weight:\s*400/,
   );
 
-  for (const title of [
-    "HOW I MOVE",
-    "DESIGN FORWARD",
-    "PROOF THROUGH PROJECTS",
-  ]) {
-    assert.match(app, new RegExp(title));
-  }
+  assert.match(app, /PROOF THROUGH PROJECTS/);
 });
 
 test("support copy and Hero cursor use the revised visual hierarchy", async () => {

@@ -570,12 +570,6 @@ a:focus-visible {
   background: var(--page-bg);
 }
 
-.approach {
-  min-height: 950px;
-  padding: 90px 0 170px;
-  border-radius: 24px 24px 0 0;
-}
-
 .section-label {
   display: flex;
   gap: 18px;
@@ -591,18 +585,6 @@ a:focus-visible {
   color: rgba(244, 248, 248, 0.8);
 }
 
-.approach__layout {
-  display: grid;
-  grid-template-columns: minmax(320px, 0.95fr) minmax(480px, 1.25fr);
-  gap: 9vw;
-  margin-top: 70px;
-}
-
-.approach__intro {
-  --heading-support-gap: 29.4px;
-}
-
-.approach__intro h2,
 .section-heading h2,
 .experience__intro h2,
 .contact h2 {
@@ -615,7 +597,6 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.approach__intro p,
 .section-heading p,
 .experience__intro p {
   color: var(--muted);
@@ -623,51 +604,9 @@ a:focus-visible {
   line-height: 1.8;
 }
 
-.approach__intro p {
-  margin: var(--heading-support-gap) 0 0;
-}
-
-.principles {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.principles li {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 22px;
-  align-items: start;
-  min-height: 118px;
-  padding: 27px 10px 23px;
-  border-bottom: 1px solid var(--line);
-}
-
-.principles__number {
-  color: rgba(226, 233, 233, 0.55);
-  font-family: var(--font-body), var(--font-cjk), sans-serif;
-  font-size: 12px;
-}
-
-.principles__copy {
-  display: grid;
-  gap: 14px;
-}
-
-.principles__copy strong {
-  font-size: 19px;
-  font-weight: 200;
-}
-
-.principles__copy span {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
 .work {
-  padding: 52px 0 74px;
+  padding: 90px 0 74px;
+  border-radius: 24px 24px 0 0;
 }
 
 .section-heading {
@@ -935,10 +874,6 @@ a:focus-visible {
 .top-nav__brand,
 .top-nav__links,
 .top-nav__talk,
-.approach__intro,
-.principles,
-.principles__number,
-.principles__copy,
 .project-card__panel,
 .experience__intro,
 .experience-list,
@@ -948,9 +883,7 @@ a:focus-visible {
 }
 
 .hero__content > p,
-.approach__intro p,
 .section-heading p,
-.principles__copy span,
 .project-card__copy > span,
 .experience__intro p,
 .experience-row span,
@@ -1559,18 +1492,9 @@ a:focus-visible {
     margin-left: 28px;
   }
 
-  .approach__layout,
   .experience__layout {
     grid-template-columns: 1fr;
     gap: 76px;
-  }
-
-  .approach {
-    min-height: auto;
-  }
-
-  .principles {
-    margin-left: 8vw;
   }
 
   .experience__intro,
@@ -1670,36 +1594,19 @@ a:focus-visible {
     min-height: 46px;
   }
 
-  .approach {
-    padding: 76px 0 150px;
-    border-radius: 18px 18px 0 0;
-  }
-
-  .approach__layout,
   .experience__layout {
     margin-top: 66px;
     gap: 66px;
   }
 
-  .approach__intro h2,
   .section-heading h2,
   .experience__intro h2 {
     font-size: 38px;
   }
 
-  .principles {
-    margin-left: 0;
-  }
-
-  .principles li {
-    grid-template-columns: 40px 1fr;
-    gap: 10px;
-    min-height: 122px;
-    padding-inline: 0;
-  }
-
   .work {
-    padding: 52px 0 150px;
+    padding: 76px 0 150px;
+    border-radius: 18px 18px 0 0;
   }
 
   .section-heading {

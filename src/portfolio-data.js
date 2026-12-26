@@ -1,39 +1,5 @@
 import { activeVariant } from "./variants/active.js";
 
-const basePrinciples = [
-  {
-    number: "01",
-    title: "理解业务",
-    description: "明确业务目标、产品核心卖点、用户使用场景以及市场沟通任务",
-  },
-  {
-    number: "02",
-    title: "拆解问题",
-    description: "梳理传播重点、用户诉求、转化卡点、竞品分析",
-  },
-  {
-    number: "03",
-    title: "定义视觉方向",
-    description: "将策略判断与分析结论转译为清晰、具有衡量指标的设计策略",
-  },
-  {
-    number: "04",
-    title: "推进落地交付",
-    description: "跨部门协同内部团队、外部供应商并把控市场节奏，确保方案高质稳定落地",
-  },
-  {
-    number: "05",
-    title: "系统化沉淀",
-    description: "总结项目经验，沉淀设计模板、资产库与可复用的规范规则",
-  },
-];
-
-export const principles = basePrinciples.map((principle, index) => ({
-  ...principle,
-  description:
-    activeVariant.principleDescriptions?.[index] ?? principle.description,
-}));
-
 export function resolveProjectArtwork(
   project,
   { canHover, hoverRequested },
@@ -100,9 +66,6 @@ export const projects = activeVariant.projectOrder.map((id) => {
 // 变体控制的文案（供 HeroSection / ContactSection 使用）
 export const heroSubtitle = activeVariant.heroSubtitle;
 export const footerTagline = activeVariant.footerTagline;
-export const approachIntro =
-  activeVariant.approachIntro ??
-  "从判断问题开始，到定义方向、推动交付、沉淀方法";
 export const workIntro =
   activeVariant.workIntro ??
   "以三个代表项目，呈现从业务拆解到全渠道落地的架构与闭环能力";

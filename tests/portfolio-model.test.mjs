@@ -1,15 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { experience, principles, projects } from "../src/portfolio-data.js";
-
-test("portfolio model exposes the five approach principles", () => {
-  assert.equal(principles.length, 5);
-  assert.deepEqual(
-    principles.map((item) => item.number),
-    ["01", "02", "03", "04", "05"],
-  );
-});
+import { experience, projects } from "../src/portfolio-data.js";
 
 test("each project defines independent default and hover imagery", () => {
   assert.equal(projects.length, 3);

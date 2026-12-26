@@ -1,9 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import {
-  approachIntro,
   experience,
-  principles,
   projects,
   workIntro,
 } from "./portfolio-data.js";
@@ -45,46 +43,13 @@ export function App() {
 
         <main className="content-layer">
           <section
-            className="section approach"
-            id="approach"
-            data-track-section
-            data-track-label="APPROACH"
-          >
-            <div className="shell">
-              <SectionLabel number="01">APPROACH</SectionLabel>
-              <div className="approach__layout">
-                <header className="approach__intro">
-                  <h2>
-                    HOW I MOVE
-                    <br />
-                    DESIGN FORWARD
-                  </h2>
-                  <p>{approachIntro}</p>
-                </header>
-
-                <ol className="principles">
-                  {principles.map((item) => (
-                    <li key={item.number}>
-                      <span className="principles__number">{item.number}</span>
-                      <span className="principles__copy">
-                        <strong>{item.title}</strong>
-                        <span>{item.description}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </section>
-
-          <section
             className="section work"
             id="work"
             data-track-section
             data-track-label="SELECTED WORK"
           >
             <div className="shell">
-              <SectionLabel number="02">SELECTED WORK</SectionLabel>
+              <SectionLabel number="01">SELECTED WORK</SectionLabel>
               <header className="section-heading">
                 <h2>PROOF THROUGH PROJECTS</h2>
                 <p>{workIntro}</p>
