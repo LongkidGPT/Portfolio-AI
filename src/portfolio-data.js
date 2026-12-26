@@ -110,27 +110,17 @@ export const workIntro =
 export const experience = [
   {
     company: "安克创新 Anker Innovations",
-    role: "资深视觉设计师（充电储能品牌线）",
-    period: "2023.12 – 2026.02",
+    role: "资深视觉设计师",
+    period: "2023.11 – 2026.02",
   },
   {
     company: "林氏家居 Linsy",
-    role: "设计主管（带 8 人团队）",
-    period: "2021.06 – 2023.08",
+    role: "创意设计主管",
+    period: "2021.06 – 2023.07",
   },
   {
     company: "熠思霆创意 Extend",
-    role: "视觉设计组长（带 4 人团队）",
-    period: "2018.02 – 2021.06",
-  },
-  {
-    company: "GREY-DPI（Wpp）",
-    role: "资深设计师",
-    period: "2015.02 – 2018.01",
-  },
-  {
-    company: "上海同立广告 Uni Group",
-    role: "视觉设计师",
-    period: "2011.12 – 2015.02",
+    role: "创意设计组长",
+    period: "2019.11 – 2020.10",
   },
 ];
