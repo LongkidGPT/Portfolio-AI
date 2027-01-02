@@ -54,7 +54,7 @@ export function useHeroScrollScrub({ videoRef }) {
   }, [publish]);
 
   const releaseHero = useCallback(() => {
-    if (modelRef.current.state === HERO_STATES.REVEALED) {
+    if (modelRef.current.state !== HERO_STATES.RELEASED) {
       publish({ state: HERO_STATES.RELEASED, progress: 1 });
     }
   }, [publish]);
@@ -65,7 +65,21 @@ export function useHeroScrollScrub({ videoRef }) {
     }
   }, [publish]);
 
+  const released = model.state === HERO_STATES.RELEASED;
+
   useEffect(() => {
+    if (released) return;
+    // The fixed Hero stays in the viewport even when the content covers it.
+    const handleScroll = () => {
+      if (window.scrollY > 0) releaseHero();
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [released, releaseHero]);
+
+  useEffect(() => {
+    if (released) return;
     const video = videoRef.current;
     if (!video) return undefined;
 
@@ -150,6 +164,8 @@ export function useHeroScrollScrub({ videoRef }) {
     }
 
     const publishInput = (deltaPixels, event) => {
+      if (window.scrollY > 0 || video.closest?.("[inert]")) return;
+
       const current = modelRef.current;
       const released = resolveHeroRelease(current, deltaPixels);
 
@@ -207,13 +223,7 @@ export function useHeroScrollScrub({ videoRef }) {
 
     const handleTouchMove = (event) => {
       const touch = event.touches[0];
-      const current = modelRef.current;
-
       if (!touch || !touchPoint) return;
-
-      if (shouldCaptureHeroInput(current.state)) {
-        event.preventDefault();
-      }
 
       const horizontal = Math.abs(touch.clientX - touchPoint.clientX);
       const vertical = Math.abs(touch.clientY - touchPoint.clientY);
@@ -357,7 +367,7 @@ export function useHeroScrollScrub({ videoRef }) {
       window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [failMedia, publish, videoRef]);
+  }, [failMedia, publish, released, videoRef]);
 
   return {
     heroState: model.state,

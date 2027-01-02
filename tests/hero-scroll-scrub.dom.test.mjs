@@ -630,3 +630,61 @@ test("mounted Hero content is inert while hidden and interactive after release",
     environment.restore();
   }
 });
+
+test("Work navigation skips the intro and leaves anchor scrolling to the browser", async () => {
+  const environment = installDom();
+  const root = createRoot(document.querySelector("#root"));
+  try {
+    await act(async () => root.render(React.createElement(HeroSection)));
+    const click = new window.MouseEvent("click", { bubbles: true, cancelable: true });
+    await act(async () => {
+      document.querySelector('.top-nav a[href="#work"]').dispatchEvent(click);
+    });
+    assert.equal(click.defaultPrevented, false);
+    assert.equal(dispatchWheel().defaultPrevented, false);
+    assert.equal(document.querySelector(".hero__content").hasAttribute("inert"), false);
+  } finally {
+    await cleanupHarness(root, environment);
+  }
+});
+
+test("moving past the intro with End or a deep link releases page scrolling", async () => {
+  const environment = installDom();
+  const harness = await renderScrubHarness(createFakeVideo().video);
+  try {
+    await act(async () => {
+      window.scrollY = 900;
+      window.dispatchEvent(new Event("scroll"));
+    });
+    assert.equal(dispatchWheel(window, { deltaY: -300 }).defaultPrevented, false);
+    assert.equal(dispatchKey(document.body, "PageDown").defaultPrevented, false);
+  } finally {
+    await cleanupHarness(harness.root, environment);
+  }
+});
+
+test("an open case dialog owns touch, wheel and keyboard even at page top", async () => {
+  const environment = installDom();
+  const root = createRoot(document.querySelector("#root"));
+  try {
+    await act(async () => root.render(React.createElement(HeroSection)));
+    document.querySelector("#root").setAttribute("inert", "");
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    document.body.append(dialog);
+    const touch = (type, clientY) => {
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      event.touches = [{ clientX: 80, clientY }];
+      dialog.dispatchEvent(event);
+      return event;
+    };
+    await act(async () => {
+      touch("touchstart", 600);
+      assert.equal(touch("touchmove", 250).defaultPrevented, false);
+      assert.equal(dispatchWheel(dialog).defaultPrevented, false);
+      assert.equal(dispatchKey(dialog, "PageDown").defaultPrevented, false);
+    });
+  } finally {
+    await cleanupHarness(root, environment);
+  }
+});

@@ -35,14 +35,7 @@ export function HeroSection() {
     const anchor = event.target.closest("a[href^='#']");
     if (!anchor || anchor.getAttribute("href") === "#hero") return;
 
-    if (["ready", "scrubbing", "resolving"].includes(heroState)) {
-      event.preventDefault();
-      return;
-    }
-
-    if (heroState === "revealed") {
-      releaseHero();
-    }
+    releaseHero();
   };
 
   const handleRevealAnimationEnd = (event) => {
